@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Netflix for Shravya</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="netflix-app" id="app">
+      <section class="intro-screen" id="introScreen" aria-hidden="true">
+        <div class="intro-logo" aria-label="Netflix intro">
+          <span class="intro-bar intro-left"></span>
+          <span class="intro-bar intro-center"></span>
+          <span class="intro-bar intro-right"></span>
+          <span class="intro-shadow"></span>
+        </div>
+      </section>
+
+      <section class="profiles-screen active" id="profilesScreen" aria-label="Netflix profiles">
+        <header class="profiles-header">
+          <div class="netflix-wordmark">NETFLIX</div>
+        </header>
+
+        <div class="profiles-content">
+          <h1>Who's watching?</h1>
+          <div class="profiles-grid" id="profilesGrid"></div>
+          <button class="manage-button" type="button">Manage Profiles</button>
+        </div>
+      </section>
+
+      <main class="browse-screen" id="browseScreen" aria-hidden="true">
+        <header class="browse-header" id="browseHeader">
+          <div class="browse-left">
+            <div class="netflix-wordmark">NETFLIX</div>
+            <nav class="browse-nav">
+              <button class="browse-link active" data-nav="home" type="button">Home</button>
+              <button class="browse-link" data-nav="photos" type="button">Photos</button>
+              <button class="browse-link" data-nav="popular" type="button">Popular</button>
+              <button class="browse-link" data-nav="mylist" type="button">My List</button>
+            </nav>
+          </div>
+
+          <div class="browse-right">
+            <button class="icon-button" id="searchToggle" type="button" aria-label="Search">&#8981;</button>
+            <input
+              class="search-input"
+              id="searchInput"
+              type="search"
+              placeholder="Titles, people, vibes"
+              autocomplete="off"
+            />
+            <button class="icon-button music-toggle" id="musicToggle" type="button" aria-label="Toggle music">♫</button>
+            <button class="profile-menu" id="profileBadge" type="button"></button>
+          </div>
+        </header>
+
+        <section class="hero-banner" id="heroBanner">
+          <div class="hero-bg-blur" id="heroBgBlur"></div>
+          <img class="hero-art" id="heroArt" alt="" />
+          <div class="hero-vignette"></div>
+          <div class="hero-content">
+            <div class="hero-subtitle" id="heroSubtitle"></div>
+            <h2 class="hero-title" id="heroTitle"></h2>
+            <div class="hero-meta" id="heroMeta"></div>
+            <p class="hero-copy" id="heroCopy"></p>
+            <div class="hero-actions">
+              <button class="hero-button hero-play" id="playButton" type="button">&#9654; Play</button>
+              <button class="hero-button hero-info" id="infoButton" type="button">&#9432; More Info</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="rows-shell" id="rowsShell"></section>
+      </main>
+
+      <section class="details-overlay" id="detailsOverlay" aria-hidden="true">
+        <button class="details-backdrop" id="closePanel" type="button" aria-label="Close details"></button>
+        <article class="details-panel" id="detailsPanel">
+          <button class="panel-close" id="closePanelIcon" type="button" aria-label="Close">&times;</button>
+          <div class="panel-media">
+            <div class="panel-bg-blur" id="panelBgBlur"></div>
+            <img id="panelImage" alt="" />
+            <div class="panel-gradient"></div>
+            <div class="panel-hero-copy">
+              <div class="panel-match">99% Match for Neel</div>
+              <h3 id="panelTitle"></h3>
+              <div class="panel-actions">
+                <button class="hero-button hero-play" id="panelFeatureButton" type="button">&#9654; Feature This</button>
+                <button class="hero-button hero-info" id="panelListButton" type="button">+ My List</button>
+              </div>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="panel-tags" id="panelTags"></div>
+            <p class="panel-lead" id="panelDescription"></p>
+            <p class="panel-extra" id="panelExtra"></p>
+            <div class="panel-section">
+              <h4>Words of affection</h4>
+              <p id="panelAffection"></p>
+            </div>
+            <div class="panel-section">
+              <h4>About this moment</h4>
+              <ul class="panel-bullets" id="panelBullets"></ul>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <audio id="backgroundAudio" loop preload="auto">
+      <source src="./She%20%26%20Him%20-%20I%20Thought%20I%20Saw%20Your%20Face%20Today%20%28Official%20Lyric%20Video%29.mp3" type="audio/mpeg" />
+    </audio>
+    <script src="./app.js"></script>
+  </body>
+</html>
